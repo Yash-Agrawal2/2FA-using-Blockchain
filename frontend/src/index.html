@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Two-Factor Auth — Blockchain Demo</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- Web3 -->
+  <script src="https://cdn.jsdelivr.net/npm/web3@1.10.0/dist/web3.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Two-Factor Auth (Blockchain)</div>
+    <div id="metaInfo" class="meta-info">
+      <div id="network">Network: —</div>
+      <div id="account">Account: —</div>
+      <div id="balance">Balance: —</div>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="card landing">
+      <h1>Welcome</h1>
+      <p class="muted">A demo DApp showing password + OTP stored & verified on-chain. Use MetaMask (connected to Ganache) to run transactions.</p>
+      <div class="contract-row">
+        <div>Contract:</div>
+        <div id="contractAddress" class="contract-address">—</div>
+      </div>
+    </section>
+
+    <section class="card actions">
+      <h2>1) Register (on-chain)</h2>
+      <div class="form-row">
+        <label>Password (any string)</label>
+        <input id="regPassword" type="password" placeholder="Choose a password" />
+      </div>
+      <div class="form-row">
+        <label>OTP Secret (seed for OTP)</label>
+        <input id="regOtpSecret" type="text" placeholder="e.g., my-secret-seed" />
+      </div>
+      <div class="form-row">
+        <label>Email (optional — sends OTP from backend)</label>
+        <input id="regEmail" type="email" placeholder="you@example.com (optional)" />
+      </div>
+      <div class="btn-row">
+        <button id="registerBtn">Register on-chain</button>
+        <button id="generateOtpBtn">Generate Test OTP</button>
+        <button id="sendOtpBtn">Send OTP by Email (optional)</button>
+      </div>
+      <small class="muted">Register stores hashed password & OTP secret under your connected wallet address.</small>
+    </section>
+
+    <section class="card actions">
+      <h2>2) Login (verify)</h2>
+      <div class="form-row">
+        <label>Password</label>
+        <input id="loginPassword" type="password" placeholder="Enter your password" />
+      </div>
+      <div class="form-row">
+        <label>OTP (6-digit)</label>
+        <input id="loginOtp" type="text" placeholder="Enter the OTP you received/generated" />
+      </div>
+      <div class="btn-row">
+        <button id="loginBtn">Login (verify on-chain)</button>
+      </div>
+      <div id="loginResult" class="result"></div>
+    </section>
+
+    <section class="card events">
+      <h2>Recent On-chain Events / TXs</h2>
+      <button id="refreshEvents">Refresh</button>
+      <div id="eventsList" class="events-list">No events yet</div>
+    </section>
+
+    <footer class="footer muted">
+      <div>Local DApp · Network: Ganache · For demonstration only</div>
+      <div>Make sure MetaMask account matches Ganache account used for deployment.</div>
+    </footer>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

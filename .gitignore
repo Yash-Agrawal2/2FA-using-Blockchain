@@ -1,0 +1,17 @@
+node_modules
+build
+.env
+.cache
+coverage
+.DS_Store
+*.log
+.vscode
+artifacts
+test-logs
+*.tsbuildinfo
+.nyc_output
+.truffle
+package-lock.json
+yarn.lock
+.idea
+*.iml

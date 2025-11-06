@@ -1,0 +1,42 @@
+:root{
+  --bg:#0b1220;
+  --card:#0f1b2b;
+  --accent:#00d1a1;
+  --muted:#9fb0c9;
+  --text:#e6f0f4;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Inter, system-ui, Arial, sans-serif;
+  background:linear-gradient(180deg,#071226 0%, #0b1220 100%);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+}
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  padding:14px 20px;
+  background:linear-gradient(90deg,#071226 0%, #092033 100%);
+  border-bottom:1px solid rgba(255,255,255,0.03);
+}
+.brand{font-weight:700}
+.meta-info{display:flex;gap:16px;align-items:center;font-size:13px;color:var(--muted)}
+.main{padding:28px;max-width:980px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:18px}
+.card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 24px rgba(2,6,23,0.6)}
+.landing h1{margin:0;font-size:22px}
+.contract-row{display:flex;gap:12px;align-items:center;margin-top:12px}
+.contract-address{font-family:monospace;color:var(--accent);word-break:break-all}
+.actions h2{margin-top:0}
+.form-row{margin:10px 0;display:flex;flex-direction:column}
+.form-row label{font-size:13px;color:var(--muted);margin-bottom:6px}
+input[type="text"],input[type="password"],input[type="email"]{
+  padding:10px;border-radius:8px;border:none;background:#071a2b;color:var(--text);outline:1px solid rgba(255,255,255,0.02)
+}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+button{background:var(--accent);color:#001219;padding:10px 14px;border-radius:8px;border:none;cursor:pointer;font-weight:600}
+button:hover{filter:brightness(.96)}
+.events-list{margin-top:12px;max-height:220px;overflow:auto;padding:8px;background:#06101a;border-radius:8px}
+.result{margin-top:10px;padding:8px;border-radius:8px;background:#071826}
+.muted{color:var(--muted);font-size:13px}
+.footer{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-top:12px}
